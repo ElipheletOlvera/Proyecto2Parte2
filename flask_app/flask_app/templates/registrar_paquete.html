@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📦 Gestión de Paquetes - Paquetería</title>
+</head>
+<body>
+  <h1>📦 Gestión de Paquetes</h1>
+  <nav>
+    <a href="http://127.0.0.1:5000/admin_dashboard">🏠 Volver al Panel Principal</a>
+
+
+  </nav>
+  <hr>
+
+  <!-- ==================== REGISTRAR PAQUETE ==================== -->
+  <section id="registrar">
+    <h2>🧾 Registrar Nuevo Paquete</h2>
+    <form id="formPaqueteRegister">
+      <label>Altura (cm):</label>
+      <input type="number" name="altura" step="0.01" required><br><br>
+
+      <label>Ancho (cm):</label>
+      <input type="number" name="ancho" step="0.01" required><br><br>
+
+      <label>Largo (cm):</label>
+      <input type="number" name="largo" step="0.01" required><br><br>
+
+      <label>Peso (kg):</label>
+      <input type="number" name="peso" step="0.01" required><br><br>
+
+      <label>Tipo:</label>
+      <input type="text" name="tipo" placeholder="Ejemplo: Frágil, Documentos..." required><br><br>
+
+      <label>Contenido:</label>
+      <input type="text" name="contenido"><br><br>
+
+      <label>Nombre del Emisor:</label>
+      <input type="text" name="nombre_emisor" required><br><br>
+
+      <label>Teléfono del Emisor:</label>
+      <input type="tel" name="telefono_emisor" maxlength="15"><br><br>
+
+      <label>Nombre del Receptor:</label>
+      <input type="text" name="nombre_receptor" required><br><br>
+
+      <label>Teléfono del Receptor:</label>
+      <input type="tel" name="telefono_receptor" maxlength="15" required><br><br>
+
+      <label>Palabra Clave del Paquete:</label>
+      <input type="text" name="palabra_paquete"><br><br>
+
+      <h3>📍 Dirección del Paquete</h3>
+      <label>Número:</label>
+      <input type="text" name="numero" required><br><br>
+
+      <label>Calle:</label>
+      <input type="text" name="calle" required><br><br>
+
+      <label>Colonia:</label>
+      <input type="text" name="colonia" required><br><br>
+
+      <label>Municipio:</label>
+      <input type="text" name="municipio" required><br><br>
+
+      <label>Estado:</label>
+      <input type="text" name="estado" required><br><br>
+
+      <button type="submit">Registrar Paquete</button>
+    </form>
+    <p id="mensaje"></p>
+  </section>
+
+  <hr>
+
+  <!-- ==================== EDITAR PAQUETE ==================== -->
+  <section id="editar">
+    <h2>✏️ Editar Paquete</h2>
+    <form id="formPaqueteEditar">
+      <label>ID del Paquete a Editar:</label>
+      <input type="number" name="id_paquete" required><br><br>
+
+      <label>Nuevo Peso (kg):</label>
+      <input type="number" name="peso" step="0.01"><br><br>
+
+      <label>Nuevo Tipo:</label>
+      <input type="text" name="tipo"><br><br>
+
+      <label>Nuevo Contenido:</label>
+      <input type="text" name="contenido"><br><br>
+
+      <label>Nueva Palabra Clave:</label>
+      <input type="text" name="palabra_paquete"><br><br>
+
+      <button type="submit">Actualizar Paquete</button>
+    </form>
+    <p id="mensajeEditar"></p>
+  </section>
+
+  <hr>
+
+  <!-- ==================== ELIMINAR PAQUETE ==================== -->
+  <section id="eliminar">
+    <h2>🗑️ Eliminar Paquete</h2>
+    <form id="formPaqueteEliminar">
+      <label>ID del Paquete a Eliminar:</label>
+      <input type="number" name="id_paquete" required><br><br>
+
+      <button type="submit" style="color:red;">Eliminar Paquete</button>
+    </form>
+    <p id="mensajeEliminar"></p>
+  </section>
+
+  <hr>
+  <footer>
+    <p>© 2025 Sistema de Paquetería | Módulo de Gestión de Paquetes</p>
+  </footer>
+
+  <!-- Scripts de funcionalidad -->
+  <script src="{{ url_for('static', filename='js/registrar_paquete.js') }}"></script>
+</body>
+</html>

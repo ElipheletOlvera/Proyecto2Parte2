@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Empleados - Paquetería</title>
+</head>
+<body>
+  <h1>👷‍♂️ Gestión de Empleados</h1>
+  <nav>
+   <a href="{{ url_for('admin_dashboard') }}">🏠 Volver al Panel Principal</a>
+
+
+  </nav>
+  <hr>
+
+  <!-- ==================== REGISTRAR EMPLEADO ==================== -->
+  <section id="registrar">
+    <h2>🧾 Registrar Nuevo Empleado</h2>
+    <form id="formEmpleadoRegister">
+      <label>Nombre Completo:</label>
+      <input type="text" name="nombre" required><br><br>
+
+      <label>Fecha de Nacimiento:</label>
+      <input type="date" name="fecha_nacimiento" required><br><br>
+
+      <label>CURP:</label>
+      <input type="text" name="curp" maxlength="18" required><br><br>
+
+      <label>Estado Civil:</label>
+      <select name="estado_civil">
+        <option value="">Selecciona...</option>
+        <option value="soltero">Soltero(a)</option>
+        <option value="casado">Casado(a)</option>
+        <option value="union_libre">Unión Libre</option>
+        <option value="divorciado">Divorciado(a)</option>
+      </select><br><br>
+
+      <label>Teléfono:</label>
+      <input type="tel" name="telefono" maxlength="15"><br><br>
+
+      <label>Correo Electrónico:</label>
+      <input type="email" name="correo" required><br><br>
+
+      <label>Nivel de Estudios:</label>
+      <input type="text" name="estudios"><br><br>
+
+      <label>Cargo:</label>
+      <input type="text" name="cargo" required><br><br>
+
+      <label>Contraseña:</label>
+      <input type="password" name="contrasena" required><br><br>
+
+      <label>Número de Casa:</label>
+      <input type="number" name="numero" required><br><br>
+
+      <label>Calle:</label>
+      <input type="text" name="calle" required><br><br>
+
+      <label>Colonia:</label>
+      <input type="text" name="colonia" required><br><br>
+
+      <label>Municipio:</label>
+      <input type="text" name="municipio" required><br><br>
+
+      <label>Estado:</label>
+      <input type="text" name="estado" required><br><br>
+
+      <label for="es_admin">
+        <input type="checkbox" id="es_admin" name="es_admin" value="1">
+        ¿Es Administrador?
+      </label><br><br>
+
+      <button type="submit">Registrar</button>
+    </form>
+  </section>
+
+  <hr>
+
+  <!-- ==================== EDITAR EMPLEADO ==================== -->
+  <section id="editar">
+    <h2>✏️ Editar Empleado</h2>
+    <form id="formEmpleadoEditar">
+      <label>ID del Empleado a Editar:</label>
+      <input type="number" name="id_empleado" required><br><br>
+
+      <label>Nuevo Teléfono:</label>
+      <input type="tel" name="telefono"><br><br>
+
+      <label>Nuevo Correo Electrónico:</label>
+      <input type="email" name="correo"><br><br>
+
+      <label>Nuevo Cargo:</label>
+      <input type="text" name="cargo"><br><br>
+
+      <button type="submit">Actualizar</button>
+    </form>
+  </section>
+
+  <hr>
+
+  <!-- ==================== ELIMINAR EMPLEADO ==================== -->
+  <section id="eliminar">
+    <h2>🗑️ Eliminar Empleado</h2>
+    <form id="formEmpleadoEliminar">
+      <label>ID del Empleado a Eliminar:</label>
+      <input type="number" name="id_empleado" required><br><br>
+
+      <button type="submit" style="color:red;">Eliminar</button>
+    </form>
+  </section>
+
+  <hr>
+  <footer>
+    <p>© 2025 Sistema de Paquetería | Módulo de Gestión de Empleados</p>
+  </footer>
+
+  <!-- Scripts de funcionalidad -->
+  <script src="{{ url_for('static', filename='js/registrar_empleado.js') }}"></script>
+</body>
+</html>
